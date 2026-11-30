@@ -1,33 +1,33 @@
 // This File has been authored by AllTheMods Staff, or a Community contributor for use in AllTheMods - AllTheMods 9.
 // As all AllTheMods packs are licensed under All Rights Reserved, this file is not allowed to be used in any public packs not released by the AllTheMods Team, without explicit permission.
 
-GTCEuStartupEvents.registry('gtceu:recipe_type', allthemods => {
-    allthemods.create('apiary_i')
+GTCEuStartupEvents.registry(Java.loadClass('net.minecraft.core.registries.Registries').RECIPE_TYPE, allthemods => {
+    allthemods.create('gtceu:apiary_i', 'gtceu:machine')
         .category('apiary_i')
-        .setEUIO('in')
+        .setEUIO(IO.IN)
         .setMaxIOSize(6, 6, 1, 0)
         .setProgressBar(GTGuiTextures.PROGRESS_ARROW)
         .setSound(GTSoundEntries.SCIENCE)
     
-    allthemods.create('apiary_ii')
+    allthemods.create('gtceu:apiary_ii', 'gtceu:machine')
         .category('apiary_ii')
-        .setEUIO('in')
+        .setEUIO(IO.IN)
         .setMaxIOSize(6, 15, 1, 0)
         .setProgressBar(GTGuiTextures.PROGRESS_ARROW)
         .setSound(GTSoundEntries.SCIENCE)
     
-    allthemods.create('comb_processor')
+    allthemods.create('gtceu:comb_processor', 'gtceu:machine')
         .category('comb_processor')
-        .setEUIO('in')
+        .setEUIO(IO.IN)
         .setMaxIOSize(3, 9, 0, 1)
         .setProgressBar(GTGuiTextures.PROGRESS_ARROW)
         .setSound(GTSoundEntries.MIXER)
 })
 
-GTCEuStartupEvents.registry('gtceu:machine', allthemods => {
+GTCEuStartupEvents.registry(GTRegistries.Keys.MACHINE, allthemods => {
     allthemods.create('apiary_i', 'multiblock')
         .rotationState(RotationState.NON_Y_AXIS)
-        .recipeType('apiary_i')
+        .recipeTypes('gtceu:apiary_i')
         .appearanceBlock(GTBlocks.CASING_STAINLESS_CLEAN)
         .tooltips([Component.translatable("kubejs.apiary_i.tooltip.bee_eater")])
         .recipeModifiers([GTRecipeModifiers.PARALLEL_HATCH, GTRecipeModifiers.OC_NON_PERFECT])
@@ -57,10 +57,10 @@ GTCEuStartupEvents.registry('gtceu:machine', allthemods => {
 
     allthemods.create('apiary_ii', 'multiblock')
         .rotationState(RotationState.NON_Y_AXIS)
-        .recipeType('apiary_ii')
+        .recipeTypes('gtceu:apiary_ii')
         .appearanceBlock(GTBlocks.CASING_TITANIUM_STABLE)
         .tooltips([Component.translatable("kubejs.apiary_ii.tooltip.bee_requirements")])
-        .recipeModifier(GTRecipeModifiers.OC_NON_PERFECT)
+        .recipeModifiers([GTRecipeModifiers.OC_NON_PERFECT])
         .pattern(definition => FactoryBlockPattern.start(RelativeDirection.FRONT, RelativeDirection.UP, RelativeDirection.LEFT)
             .slice('  CCC  ', '  CCC  ', '  CCC  ', '  CCC  ', '  CCC  ', '  CCC  ')
             .slice(' CCCCC ', ' CMMMC ', ' CW#WC ', ' CW#WC ', ' CWWWC ', ' CCCCC ')
@@ -86,7 +86,7 @@ GTCEuStartupEvents.registry('gtceu:machine', allthemods => {
 
     allthemods.create('comb_processor', 'multiblock')
         .rotationState(RotationState.NON_Y_AXIS)
-        .recipeType('comb_processor')
+        .recipeTypes('gtceu:comb_processor')
         .appearanceBlock(GTBlocks.CASING_STEEL_SOLID)
         .recipeModifiers([GTRecipeModifiers.PARALLEL_HATCH, GTRecipeModifiers.OC_NON_PERFECT_SUBTICK])
         .pattern(definition => FactoryBlockPattern.start(RelativeDirection.FRONT, RelativeDirection.UP, RelativeDirection.LEFT)
