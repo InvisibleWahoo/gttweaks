@@ -1,16 +1,16 @@
 // This File has been authored by AllTheMods Staff, or a Community contributor for use in AllTheMods - AllTheMods 9.
 // As all AllTheMods packs are licensed under All Rights Reserved, this file is not allowed to be used in any public packs not released by the AllTheMods Team, without explicit permission.
 
+const $Registries_mfr = Java.loadClass('net.minecraft.core.registries.Registries')
 const $FusionReactorMachine = Java.loadClass("com.gregtechceu.gtceu.common.machine.multiblock.electric.FusionReactorMachine")
 
-GTCEuStartupEvents.registry('gtceu:recipe_type', allthemods => {
-    allthemods.create('mega_fusion_reactor')
+GTCEuStartupEvents.registry($Registries_mfr.RECIPE_TYPE, allthemods => {
+    allthemods.create('gtceu:mega_fusion_reactor', 'gtceu:machine')
         .category('gregstar')
-        .setEUIO('in')
+        .setEUIO(IO.IN)
         .setMaxIOSize(2, 2, 4, 2)
         .setProgressBar(GTGuiTextures.PROGRESS_FUSION)
         .setSound(GTSoundEntries.ARC);
-
 })
 
 StartupEvents.postInit(() => {
@@ -32,11 +32,11 @@ StartupEvents.postInit(() => {
     });
 })
 
-GTCEuStartupEvents.registry('gtceu:machine', allthemods => {
-    allthemods.create('mega_fusion_reactor', 'multiblock')
+GTCEuStartupEvents.registry(GTRegistries.Keys.MACHINE, allthemods => {
+    allthemods.create('gtceu:mega_fusion_reactor', 'multiblock')
         .instanceFactory((info) => new $FusionReactorMachine(info, GTValues.UIV))
         .rotationState(RotationState.NON_Y_AXIS)
-        .recipeTypes('mega_fusion_reactor')
+        .recipeTypes('gtceu:mega_fusion_reactor')
         .recipeModifiers([GTRecipeModifiers.PARALLEL_HATCH, GTRecipeModifiers.OC_NON_PERFECT])
         .appearanceBlock(GCYMBlocks.CASING_ATOMIC)
         .pattern(definition => FactoryBlockPattern.start(RelativeDirection.FRONT, RelativeDirection.UP, RelativeDirection.LEFT)
